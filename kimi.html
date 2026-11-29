@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кофейня Мокко - сайт-визитка</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Verdana, Arial, sans-serif;
+        background: #ffffff;
+        color: #1d1d1d;
+        line-height: 1.6;
+    }
+
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+
+    header {
+        background: #2f6b4f;
+        color: #fff;
+        padding: 12px 0;
+    }
+
+    header .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header nav a { color: #d6efe1; text-decoration: none; margin-left: 16px; font-size: 13px; }
+
+    header nav a:hover { color: #fff; }
+
+    /* Главный блок */
+    .hero {
+        background: #eef7f1;
+        border-bottom: 3px solid #2f6b4f;
+        text-align: center;
+        padding: 60px 16px;
+    }
+
+    .hero h1 { font-size: 32px; margin-bottom: 12px; color: #20503b; }
+
+    .hero p { color: #4b5f55; max-width: 520px; margin: 0 auto 22px; }
+
+    .button {
+        display: inline-block;
+        background: #2f6b4f;
+        color: #fff;
+        padding: 11px 26px;
+        text-decoration: none;
+        font-size: 14px;
+        border-radius: 4px;
+    }
+
+    .button:hover { background: #20503b; }
+
+    /* Секции */
+    section { padding: 46px 0; border-bottom: 1px solid #e8e8e8; }
+
+    section h2 { color: #20503b; font-size: 22px; margin-bottom: 20px; }
+
+    /* О кофейне */
+    .about p { color: #444; }
+
+    /* Меню таблицей */
+    .menu-table { width: 100%; border-collapse: collapse; }
+
+    .menu-table th, .menu-table td {
+        text-align: left;
+        padding: 9px 10px;
+        border-bottom: 1px solid #e2e8e4;
+        font-size: 14px;
+    }
+
+    .menu-table th { color: #2f6b4f; border-bottom: 2px solid #2f6b4f; }
+
+    .menu-table .cat { color: #7a8a82; font-size: 12px; }
+
+    .menu-table td:last-child { text-align: right; white-space: nowrap; }
+
+    /* Акции */
+    .promo { background: #f4faf6; border: 1px solid #d8ece0; padding: 16px 20px; margin-bottom: 12px; }
+
+    .promo b { color: #20503b; }
+
+    .promo .tag {
+        display: inline-block;
+        background: #2f6b4f;
+        color: #fff;
+        font-size: 11px;
+        padding: 2px 9px;
+        border-radius: 3px;
+        margin-right: 9px;
+        vertical-align: 1px;
+    }
+
+    /* Отзывы */
+    .review { border-left: 3px solid #2f6b4f; padding: 4px 16px; margin-bottom: 16px; }
+
+    .review .author { color: #6a7a72; font-size: 12.5px; margin-top: 4px; }
+
+    /* Контакты */
+    .contacts p { margin: 6px 0; color: #444; }
+
+    .contacts b { color: #20503b; }
+
+    /* Форма брони */
+    .book input {
+        display: block;
+        width: 100%;
+        max-width: 380px;
+        padding: 9px 12px;
+        margin-bottom: 10px;
+        border: 1px solid #c9d6cf;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .book button {
+        background: #2f6b4f;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        padding: 11px 24px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    footer {
+        background: #1d3a2d;
+        color: #b7d3c3;
+        text-align: center;
+        padding: 18px;
+        font-size: 12.5px;
+    }
+
+    @media (max-width: 600px) {
+        .hero h1 { font-size: 24px; }
+        header nav a { margin-left: 8px; font-size: 11px; }
+        .menu-table th, .menu-table td { font-size: 12px; padding: 7px 6px; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="wrap">
+        <div><b>МОККО</b> — кофейня</div>
+        <nav>
+            <a href="#about">О кофейне</a>
+            <a href="#menu">Меню</a>
+            <a href="#promo">Акции</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </div>
+</header>
+
+<div class="hero">
+    <h1>Кофейня «Мокко» на Петроградской</h1>
+    <p>Свежая обжарка, домашние десерты и место, где удобно просто сесть и выдохнуть.
+       Заходите на чашечку кофе с 7:30 утра.</p>
+    <a href="#book" class="button">Забронировать столик</a>
+</div>
+
+<section id="about" class="about">
+    <div class="wrap">
+        <h2>О кофейне</h2>
+        <p>Кофейня «Мокко» работает с 2021 года в двух минутах от метро «Петроградская».
+           Мы варим кофе из зерна малых обжарщиков, печём круассаны и чизкейки сами и
+           держим тёплую «домашнюю» атмосферу: винил, настольные игры и розетки у окон.
+           Здесь одинаково удобно встретиться с друзьями, взять кофе с собой или
+           поработать пару часов.</p>
+    </div>
+</section>
+
+<section id="menu">
+    <div class="wrap">
+        <h2>Меню и цены</h2>
+        <table class="menu-table">
+            <tr><th>Позиция</th><th>Категория</th><th>Цена</th></tr>
+            <tr><td>Эспрессо</td><td class="cat">кофе</td><td>180 ₽</td></tr>
+            <tr><td>Капучино</td><td class="cat">кофе</td><td>260 ₽</td></tr>
+            <tr><td>Раф «Мокко»</td><td class="cat">кофе</td><td>320 ₽</td></tr>
+            <tr><td>Фильтр V60</td><td class="cat">кофе</td><td>280 ₽</td></tr>
+            <tr><td>Тыквенный латте</td><td class="cat">сезонное</td><td>310 ₽</td></tr>
+            <tr><td>Баскский чизкейк</td><td class="cat">десерты</td><td>350 ₽</td></tr>
+            <tr><td>Круассан миндальный</td><td class="cat">десерты</td><td>220 ₽</td></tr>
+        </table>
+    </div>
+</section>
+
+<section id="promo">
+    <div class="wrap">
+        <h2>Акции и новости</h2>
+        <div class="promo"><span class="tag">акция</span><b>Счастливые часы</b> — с 9:00 до 12:00
+            скидка 20% на весь кофе навынос.</div>
+        <div class="promo"><span class="tag">акция</span><b>Карта лояльности</b> — шестой кофе
+            в подарок постоянным гостям.</div>
+        <div class="promo"><span class="tag">новость</span><b>Летняя веранда открыта</b> — 12
+            мест у канала, бронь по телефону.</div>
+    </div>
+</section>
+
+<section id="reviews">
+    <div class="wrap">
+        <h2>Отзывы гостей</h2>
+        <div class="review">«Лучший капучино в округе, хожу каждое утро.»
+            <div class="author">Анна, местная жительница</div>
+        </div>
+        <div class="review">«Тихо и есть розетки — работаю по пятницам.»
+            <div class="author">Дмитрий, офисный сотрудник</div>
+        </div>
+    </div>
+</section>
+
+<section id="contacts" class="contacts">
+    <div class="wrap">
+        <h2>Контакты</h2>
+        <p><b>Адрес:</b> Санкт-Петербург, ул. Ленина, 12 (м. «Петроградская»)</p>
+        <p><b>Часы работы:</b> Пн–Пт 7:30–22:00, Сб–Вс 9:00–23:00</p>
+        <p><b>Телефон:</b> +7 (812) 123-45-67</p>
+        <p><b>Соцсети:</b> Telegram @mokko_coffee · ВКонтакте /mokko.spb</p>
+    </div>
+</section>
+
+<section id="book" class="book">
+    <div class="wrap">
+        <h2>Бронирование столика</h2>
+        <form>
+            <input type="text" placeholder="Имя">
+            <input type="tel" placeholder="Телефон">
+            <input type="time" value="19:00">
+            <button type="submit">Отправить</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Кофейня «Мокко», Санкт-Петербург</p>
+</footer>
+
+</body>
+</html>

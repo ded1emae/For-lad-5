@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кофейня «Мокко» — свежая обжарка на Петроградской</title>
+    <style>
+        /* ===== Переменные оформления ===== */
+        :root {
+            --bg: #faf6f0;
+            --panel: #ffffff;
+            --cream: #f3ead9;
+            --choco: #6f4e37;
+            --choco-dark: #4a3526;
+            --caramel: #c68b4e;
+            --text: #2e2620;
+            --muted: #8a7a6a;
+            --radius: 18px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        section { padding: 76px 0; }
+
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+        h2 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 34px;
+            color: var(--choco-dark);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: var(--muted);
+            max-width: 560px;
+            margin: 0 auto 44px;
+        }
+
+        /* ===== Шапка ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250, 246, 240, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #eadfd0;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--choco-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .logo .cup {
+            width: 36px; height: 36px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+        }
+
+        .nav-links { display: flex; gap: 24px; list-style: none; }
+
+        .nav-links a {
+            color: var(--choco);
+            text-decoration: none;
+            font-size: 15px;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 2px;
+            transition: border-color 0.3s;
+        }
+
+        .nav-links a:hover { border-color: var(--caramel); }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--choco);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--choco-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(111, 78, 55, 0.28);
+        }
+
+        .btn-light {
+            background: var(--cream);
+            color: var(--choco-dark);
+        }
+
+        .btn-light:hover { transform: translateY(-3px); }
+
+        /* ===== Главный экран ===== */
+        .hero {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(198, 139, 78, 0.16), transparent 45%),
+                radial-gradient(circle at 10% 90%, rgba(111, 78, 55, 0.10), transparent 40%);
+            text-align: center;
+            padding: 100px 0 80px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--cream);
+            color: var(--choco);
+            border-radius: 999px;
+            padding: 7px 18px;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: 48px;
+            line-height: 1.15;
+            max-width: 780px;
+            margin: 0 auto 18px;
+            color: var(--choco-dark);
+        }
+
+        .hero h1 em { color: var(--caramel); font-style: normal; }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 18px;
+            max-width: 620px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-strip {
+            display: flex;
+            justify-content: center;
+            gap: 38px;
+            margin-top: 56px;
+            flex-wrap: wrap;
+            color: var(--choco);
+            font-size: 14.5px;
+        }
+
+        .hero-strip span { display: flex; align-items: center; gap: 8px; }
+
+        /* ===== О кофейне ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .about-text p { color: var(--muted); margin-bottom: 14px; }
+
+        .about-text p b { color: var(--choco-dark); }
+
+        .about-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        .about-card {
+            background: var(--panel);
+            border-radius: var(--radius);
+            padding: 26px 22px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(74, 53, 38, 0.07);
+            transition: transform 0.3s;
+        }
+
+        .about-card:hover { transform: translateY(-5px); }
+
+        .about-card .emoji { font-size: 32px; }
+
+        .about-card b {
+            display: block;
+            margin: 10px 0 4px;
+            font-family: Georgia, serif;
+            font-size: 17px;
+            color: var(--choco-dark);
+        }
+
+        .about-card span { color: var(--muted); font-size: 13.5px; }
+
+        /* ===== Меню ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .menu-card {
+            background: var(--panel);
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: 0 6px 18px rgba(74, 53, 38, 0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 28px rgba(74, 53, 38, 0.13);
+        }
+
+        .menu-cat {
+            display: inline-block;
+            background: var(--cream);
+            color: var(--choco);
+            font-size: 11.5px;
+            border-radius: 999px;
+            padding: 3px 12px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-card .cup-ico {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            background: var(--cream);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px;
+            margin-bottom: 14px;
+        }
+
+        .menu-card b {
+            display: block;
+            font-family: Georgia, serif;
+            font-size: 18px;
+            color: var(--choco-dark);
+            margin-bottom: 5px;
+        }
+
+        .menu-card p { color: var(--muted); font-size: 13.5px; margin-bottom: 14px; }
+
+        .price {
+            font-family: Georgia, serif;
+            font-size: 19px;
+            color: var(--caramel);
+            font-weight: 700;
+        }
+
+        /* ===== Фильтр меню по категориям ===== */
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 34px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 9px 22px;
+            border-radius: 999px;
+            border: 1.5px solid #e0d3bf;
+            background: #fff;
+            color: var(--choco);
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        .filter-btn:hover { border-color: var(--caramel); }
+
+        .filter-btn.active {
+            background: var(--choco);
+            border-color: var(--choco);
+            color: #fff;
+        }
+
+        .menu-card.hidden { display: none; }
+
+        /* ===== Сообщение после отправки брони ===== */
+        .form-success {
+            display: none;
+            background: #e8f3e4;
+            border: 1px solid #b7dcae;
+            color: #2e5d2a;
+            border-radius: 12px;
+            padding: 16px 18px;
+            font-size: 14.5px;
+            margin-top: 6px;
+        }
+
+        .form-success.show { display: block; }
+
+        /* ===== Акции и новости ===== */
+        .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+        .news-card {
+            background: var(--panel);
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: 0 6px 18px rgba(74, 53, 38, 0.07);
+            border-top: 4px solid var(--caramel);
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover { transform: translateY(-5px); }
+
+        .news-card .date {
+            color: var(--caramel);
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .news-card b {
+            display: block;
+            font-family: Georgia, serif;
+            font-size: 18px;
+            color: var(--choco-dark);
+            margin: 8px 0 6px;
+        }
+
+        .news-card p { color: var(--muted); font-size: 13.5px; }
+
+        /* ===== Фото ===== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .photo-tile {
+            border-radius: var(--radius);
+            min-height: 190px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #fff;
+            text-align: center;
+            font-family: Georgia, serif;
+            font-size: 17px;
+            transition: transform 0.3s;
+        }
+
+        .photo-tile:hover { transform: scale(1.03); }
+
+        .photo-tile .ph-emoji { font-size: 34px; }
+
+        .photo-tile small {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 11.5px;
+            opacity: 0.85;
+        }
+
+        .ph-1 { background: linear-gradient(135deg, #6f4e37, #a3764f); }
+        .ph-2 { background: linear-gradient(135deg, #c68b4e, #e2b98a); }
+        .ph-3 { background: linear-gradient(135deg, #4a3526, #7a5a41); }
+        .ph-4 { background: linear-gradient(135deg, #b98a5e, #d9c3a5); }
+        .ph-5 { background: linear-gradient(135deg, #8a6a4b, #c1a184); }
+        .ph-6 { background: linear-gradient(135deg, #5d4433, #93705a); }
+
+        /* ===== Отзывы ===== */
+        .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+        .review-card {
+            background: var(--cream);
+            border-radius: var(--radius);
+            padding: 26px;
+        }
+
+        .review-card .stars { color: var(--caramel); margin-bottom: 12px; }
+
+        .review-card p { font-style: italic; color: var(--choco); margin-bottom: 16px; font-size: 14.5px; }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-author .ava {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: var(--choco);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700;
+        }
+
+        .review-author b { display: block; font-size: 14.5px; color: var(--choco-dark); }
+
+        .review-author span { color: var(--muted); font-size: 12.5px; }
+
+        /* ===== Бронирование ===== */
+        .booking {
+            background: linear-gradient(135deg, #f3ead9, #faf6f0);
+            border-radius: 24px;
+            padding: 52px 46px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .booking h2 { text-align: left; }
+
+        .booking p.lead { color: var(--muted); margin-top: 8px; }
+
+        .form-field { margin-bottom: 12px; }
+
+        .form-field input, .form-field select {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 12px;
+            border: 1px solid #e0d3bf;
+            background: #fff;
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .form-field input:focus, .form-field select:focus {
+            outline: none;
+            border-color: var(--caramel);
+        }
+
+        /* ===== Контакты ===== */
+        .contacts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+        .contact-card {
+            background: var(--panel);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(74, 53, 38, 0.07);
+        }
+
+        .contact-card .emoji { font-size: 26px; }
+
+        .contact-card b {
+            display: block;
+            margin: 10px 0 4px;
+            font-family: Georgia, serif;
+            color: var(--choco-dark);
+        }
+
+        .contact-card span, .contact-card a {
+            color: var(--muted);
+            font-size: 13.5px;
+            text-decoration: none;
+        }
+
+        .map-stub {
+            margin-top: 26px;
+            border-radius: var(--radius);
+            background:
+                repeating-linear-gradient(45deg, #f0e6d6 0 18px, #ede2cf 18px 36px);
+            min-height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 14px;
+            border: 1px dashed #d9c8ae;
+        }
+
+        /* ===== Футер ===== */
+        .footer {
+            background: var(--choco-dark);
+            color: #d9c8b8;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 13.5px;
+        }
+
+        .footer a { color: #e8c9a0; text-decoration: none; }
+
+        /* ===== Адаптивность ===== */
+        @media (max-width: 900px) {
+            .menu-grid, .news-grid, .gallery, .reviews { grid-template-columns: 1fr 1fr; }
+            .contacts-grid { grid-template-columns: 1fr 1fr; }
+            .about-grid, .booking { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 36px; }
+        }
+
+        @media (max-width: 640px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .menu-card { padding: 18px; }
+            .menu-card p { display: block; font-size: 13px; }
+            .news-grid, .gallery, .reviews, .contacts-grid, .about-cards { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 28px; }
+            .hero-strip { gap: 16px; }
+            .header-inner { flex-wrap: wrap; gap: 8px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .nav-links a { font-size: 12px; }
+            .header-inner .btn { font-size: 12px; padding: 9px 16px; }
+            section { padding: 54px 0; }
+            .booking { padding: 34px 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header-inner container">
+            <a href="#hero" class="logo"><span class="cup">☕</span>Мокко</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">О кофейне</a></li>
+                    <li><a href="#menu">Меню</a></li>
+                    <li><a href="#news">Акции</a></li>
+                    <li><a href="#gallery">Фото</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <a href="#booking" class="btn btn-primary">Забронировать столик</a>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <span class="hero-badge">Кофейня на Петроградской · с 2021 года</span>
+            <h1>Кофе, вокруг которого <em>собираются люди</em></h1>
+            <p>Свежая обжарка малых российских ростеров, домашние десерты и тёплый свет
+               в двух минутах от метро «Петроградская».</p>
+            <div class="hero-actions">
+                <a href="#menu" class="btn btn-primary">Смотреть меню</a>
+                <a href="#booking" class="btn btn-light">Забронировать столик</a>
+            </div>
+            <div class="hero-strip">
+                <span>🔥 Обжарка каждую неделю</span>
+                <span>🕐 Пн–Пт с 7:30</span>
+                <span>📍 ул. Ленина, 12</span>
+                <span>🥐 Своя пекарня</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- О кофейне -->
+    <section id="about">
+        <div class="container">
+            <h2>О кофейне</h2>
+            <p class="section-sub">История, концепция и атмосфера</p>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><b>История.</b> «Мокко» открылась в 2021 году, когда двое друзей-бариста
+                       решили, что их район заслуживает кофе уровня центра — без наценки за вид
+                       на набережную.</p>
+                    <p><b>Концепция.</b> Мы работаем только со спешиалти-зерном малых обжарщиков,
+                       обновляем сорт каждую неделю и варим на воде с выверенной минерализацией.
+                       Десерты печём сами — утром из печи выходят круассаны, вечером баскский
+                       чизкейк.</p>
+                    <p><b>Атмосфера.</b> Тёплый свет, винил на фоне, полки с настольными играми и
+                       розетки у каждого столика у окна — у нас удобно и встретиться с друзьями,
+                       и поработать пару часов.</p>
+                </div>
+                <div class="about-cards">
+                    <div class="about-card">
+                        <div class="emoji">☕</div>
+                        <b>Спешиалти-зерно</b>
+                        <span>обжарка не старше 14 дней</span>
+                    </div>
+                    <div class="about-card">
+                        <div class="emoji">🥐</div>
+                        <b>Своя пекарня</b>
+                        <span>круассаны и чизкейки</span>
+                    </div>
+                    <div class="about-card">
+                        <div class="emoji">🎧</div>
+                        <b>Винил и игры</b>
+                        <span>полка настольных игр</span>
+                    </div>
+                    <div class="about-card">
+                        <div class="emoji">🔌</div>
+                        <b>Место для работы</b>
+                        <span>розетки и быстрый Wi-Fi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Меню -->
+    <section id="menu">
+        <div class="container">
+            <h2>Меню</h2>
+            <p class="section-sub">Короткая карта — всё готовим каждый день</p>
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">Всё меню</button>
+                <button class="filter-btn" data-filter="coffee">Кофе</button>
+                <button class="filter-btn" data-filter="seasonal">Сезонное</button>
+                <button class="filter-btn" data-filter="desserts">Десерты</button>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card" data-cat="coffee">
+                    <span class="menu-cat">Кофе</span>
+                    <div class="cup-ico">☕</div>
+                    <b>Эспрессо</b>
+                    <p>Классическая порция, зерно недели</p>
+                    <span class="price">180 ₽</span>
+                </div>
+                <div class="menu-card" data-cat="coffee">
+                    <span class="menu-cat">Кофе</span>
+                    <div class="cup-ico">🥛</div>
+                    <b>Капучино «Классик»</b>
+                    <p>Мягкий, с плотной молочной пенкой</p>
+                    <span class="price">260 ₽</span>
+                </div>
+                <div class="menu-card" data-cat="seasonal">
+                    <span class="menu-cat">Сезонное</span>
+                    <div class="cup-ico">🎃</div>
+                    <b>Тыквенный латте</b>
+                    <p>Тыквенное пюре, корица, осень</p>
+                    <span class="price">310 ₽</span>
+                </div>
+                <div class="menu-card" data-cat="coffee">
+                    <span class="menu-cat">Кофе</span>
+                    <div class="cup-ico">🍫</div>
+                    <b>Раф «Мокко»</b>
+                    <p>Фирменный: шоколад, сливки, эспрессо</p>
+                    <span class="price">320 ₽</span>
+                </div>
+                <div class="menu-card" data-cat="desserts">
+                    <span class="menu-cat">Десерты</span>
+                    <div class="cup-ico">🍰</div>
+                    <b>Баскский чизкейк</b>
+                    <p>Карамельная корочка, кремовый центр</p>
+                    <span class="price">350 ₽</span>
+                </div>
+                <div class="menu-card" data-cat="desserts">
+                    <span class="menu-cat">Десерты</span>
+                    <div class="cup-ico">🥐</div>
+                    <b>Круассан миндальный</b>
+                    <p>Из собственной пекарни, с франжипаном</p>
+                    <span class="price">220 ₽</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Акции и новости -->
+    <section id="news">
+        <div class="container">
+            <h2>Акции и новости</h2>
+            <p class="section-sub">Что происходит в «Мокко» прямо сейчас</p>
+            <div class="news-grid">
+                <div class="news-card">
+                    <span class="date">Ежедневно</span>
+                    <b>Счастливые часы</b>
+                    <p>С 9:00 до 12:00 скидка 20% на весь кофе навынос. Утро начинается
+                       дешевле.</p>
+                </div>
+                <div class="news-card">
+                    <span class="date">Постоянно</span>
+                    <b>Карта лояльности</b>
+                    <p>Шестой кофе в подарок — просто назнавайте номер телефона на кассе.</p>
+                </div>
+                <div class="news-card">
+                    <span class="date">Новость</span>
+                    <b>Открыта веранда</b>
+                    <p>Летняя веранда на 12 мест работает ежедневно до 22:00. Столики у канала
+                       разлетаются к вечеру — бронируйте.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Фото -->
+    <section id="gallery">
+        <div class="container">
+            <h2>Фото</h2>
+            <p class="section-sub">Немного атмосферы — фотографии обновятся после профессиональной съёмки</p>
+            <div class="gallery">
+                <div class="photo-tile ph-1"><span class="ph-emoji">☕</span>Барная стойка<small>фото-заглушка</small></div>
+                <div class="photo-tile ph-2"><span class="ph-emoji">🎨</span>Латте-арт<small>фото-заглушка</small></div>
+                <div class="photo-tile ph-3"><span class="ph-emoji">🪟</span>Зал у окна<small>фото-заглушка</small></div>
+                <div class="photo-tile ph-4"><span class="ph-emoji">🌿</span>Летняя веранда<small>фото-заглушка</small></div>
+                <div class="photo-tile ph-5"><span class="ph-emoji">🍰</span>Витрина десертов<small>фото-заглушка</small></div>
+                <div class="photo-tile ph-6"><span class="ph-emoji">🔥</span>Обжарка<small>фото-заглушка</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews">
+        <div class="container">
+            <h2>Отзывы</h2>
+            <p class="section-sub">Гости о нас — из карт отзывов и мессенджеров</p>
+            <div class="reviews">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>«Лучший капучино в округе, и круассаны действительно как в Париже.
+                       Хожу каждое утро перед работой».</p>
+                    <div class="review-author">
+                        <div class="ava">А</div>
+                        <div><b>Анна</b><span>живёт по соседству</span></div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>«Тихо, розетки, быстрый Wi-Fi — работаю здесь по пятницам. Бариста
+                       помнят, какой кофе я люблю».</p>
+                    <div class="review-author">
+                        <div class="ava">Д</div>
+                        <div><b>Дмитрий</b><span>работает рядом</span></div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★☆</div>
+                    <p>«Забрели случайно во время прогулки по Петроградке. Раф „Мокко“ —
+                       объедение! Веранду бы побольше».</p>
+                    <div class="review-author">
+                        <div class="ava">О</div>
+                        <div><b>Ольга</b><span>гостья города</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Бронирование -->
+    <section id="booking">
+        <div class="container">
+            <div class="booking">
+                <div>
+                    <h2>Забронировать столик</h2>
+                    <p class="lead">Оставьте заявку — перезвоним в течение 15 минут и подтвердим
+                       бронь. Или просто позвоните: <b>+7 (812) 123-45-67</b>.</p>
+                </div>
+                <form action="#" method="post">
+                    <div class="form-field">
+                        <input type="text" name="name" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-field">
+                        <input type="tel" name="phone" placeholder="Телефон" required>
+                    </div>
+                    <div class="form-field">
+                        <select name="guests">
+                            <option value="2">2 гостя</option>
+                            <option value="3">3 гостя</option>
+                            <option value="4">4 гостя</option>
+                            <option value="5+">5 и больше</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <input type="time" name="time" value="19:00" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Отправить заявку</button>
+                    <div class="form-success" id="bookingSuccess">
+                        ✅ Спасибо! Заявка принята — мы перезвоним в течение 15 минут
+                        для подтверждения брони.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts">
+        <div class="container">
+            <h2>Контакты</h2>
+            <p class="section-sub">Ждём вас каждый день</p>
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <div class="emoji">📍</div>
+                    <b>Адрес</b>
+                    <span>Санкт-Петербург,<br>ул. Ленина, 12</span>
+                </div>
+                <div class="contact-card">
+                    <div class="emoji">🕐</div>
+                    <b>Часы работы</b>
+                    <span>Пн–Пт 7:30–22:00<br>Сб–Вс 9:00–23:00</span>
+                </div>
+                <div class="contact-card">
+                    <div class="emoji">📞</div>
+                    <b>Телефон</b>
+                    <a href="tel:+78121234567">+7 (812) 123-45-67</a>
+                </div>
+                <div class="contact-card">
+                    <div class="emoji">💬</div>
+                    <b>Мы в сети</b>
+                    <span>Telegram: @mokko_coffee<br>ВКонтакте: /mokko.spb</span>
+                </div>
+            </div>
+            <div class="map-stub">Здесь будет интерактивная карта (2 минуты от м. «Петроградская»)</div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Кофейня «Мокко» · Санкт-Петербург, ул. Ленина, 12 ·
+               <a href="tel:+78121234567">+7 (812) 123-45-67</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Фильтр меню по категориям
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const menuCards = document.querySelectorAll('.menu-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                menuCards.forEach(card => {
+                    card.classList.toggle(
+                        'hidden',
+                        filter !== 'all' && card.dataset.cat !== filter
+                    );
+                });
+            });
+        });
+
+        // Форма брони: показываем подтверждение без перезагрузки страницы
+        const bookingForm = document.querySelector('#booking form');
+        bookingForm.addEventListener('submit', event => {
+            event.preventDefault();
+            document.getElementById('bookingSuccess').classList.add('show');
+            bookingForm.reset();
+        });
+    </script>
+
+</body>
+</html>
